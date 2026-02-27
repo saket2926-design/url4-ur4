@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatGPT · The World's First Consumer AI Platform · 2026</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #0a0f1a;
+            --bg-card: #121827;
+            --bg-elevated: #1e2738;
+            --border-light: #2a3442;
+            --primary: #00d264;
+            --primary-glow: rgba(0,210,100,0.3);
+            --secondary: #00a3ff;
+            --accent: #ffb86b;
+            --text-primary: #f0f4fa;
+            --text-secondary: #a0b3d9;
+            --text-muted: #6b7b9c;
+            --success: #00d264;
+            --danger: #ff5e5e;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-secondary);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* Background grid */
+        .grid-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0,210,100,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,210,100,0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Glowing orbs */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(100px);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .orb-1 {
+            width: 600px;
+            height: 600px;
+            background: rgba(0,210,100,0.15);
+            top: -200px;
+            left: -200px;
+        }
+        .orb-2 {
+            width: 700px;
+            height: 700px;
+            background: rgba(0,163,255,0.1);
+            bottom: -300px;
+            right: -200px;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 0;
+            border-bottom: 1px solid rgba(0,210,100,0.15);
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--bg-dark);
+            font-weight: 800;
+            font-size: 24px;
+            box-shadow: 0 0 30px var(--primary-glow);
+        }
+        .logo-text {
+            font-weight: 700;
+            font-size: 18px;
+            letter-spacing: -0.5px;
+            color: var(--text-primary);
+        }
+        .logo-text span {
+            color: var(--primary);
+        }
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            margin: 80px 0 100px;
+        }
+        .hero-left .badge {
+            display: inline-block;
+            background: rgba(0,210,100,0.1);
+            border: 1px solid rgba(0,210,100,0.3);
+            border-radius: 40px;
+            padding: 6px 16px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--primary);
+            margin-bottom: 24px;
+        }
+        .hero-left h1 {
+            font-size: clamp(42px, 5vw, 72px);
+            font-weight: 800;
+            line-height: 1.0;
+            letter-spacing: -0.03em;
+            color: var(--text-primary);
+            margin-bottom: 24px;
+        }
+        .hero-left h1 span {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: block;
+        }
+        .hero-left p {
+            font-size: 18px;
+            color: var(--text-secondary);
+            max-width: 500px;
+            margin-bottom: 32px;
+        }
+        .hero-stats {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        .hero-stat {
+            display: flex;
+            flex-direction: column;
+        }
+        .hero-stat .num {
+            font-size: 38px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.1;
+        }
+        .hero-stat .label {
+            font-size: 13px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .hero-right {
+            background: var(--bg-elevated);
+            border-radius: 40px;
+            padding: 30px;
+            border: 1px solid var(--border-light);
+            box-shadow: 0 30px 60px -20px rgba(0,0,0,0.8);
+        }
+        .hero-right img {
+            width: 100%;
+            border-radius: 20px;
+            display: block;
+        }
+
+        /* Section headers */
+        .section-header {
+            margin: 80px 0 40px;
+        }
+        .section-tag {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+        .section-header h2 {
+            font-size: 42px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+            max-width: 600px;
+            line-height: 1.2;
+        }
+        .section-header h2 em {
+            font-style: normal;
+            color: var(--primary);
+        }
+
+        /* Card grids */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin: 30px 0;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin: 30px 0;
+        }
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 28px;
+            padding: 32px;
+            transition: all 0.3s ease;
+        }
+        .card:hover {
+            border-color: var(--primary);
+            transform: translateY(-4px);
+            background: var(--bg-elevated);
+        }
+        .card-icon {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+        .card h3 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+        }
+        .card p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            font-size: 15px;
+        }
+        .card .value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 32px;
+            font-weight: 600;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+
+        /* Investor cards (new) */
+        .investor-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin: 40px 0;
+        }
+        .investor-card {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-light);
+            border-radius: 24px;
+            padding: 28px;
+            position: relative;
+            overflow: hidden;
+        }
+        .investor-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+        .investor-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .investor-name svg {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+        }
+        .investor-amount {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+        .investor-detail {
+            font-size: 14px;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-light);
+            margin-top: 16px;
+            padding-top: 16px;
+        }
+
+        /* Stats row */
+        .stats-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            background: var(--bg-elevated);
+            border-radius: 40px;
+            padding: 40px;
+            border: 1px solid var(--border-light);
+            margin: 40px 0;
+        }
+        .stat-item {
+            flex: 1 1 180px;
+        }
+        .stat-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 38px;
+            font-weight: 600;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.1;
+            margin-bottom: 6px;
+        }
+        .stat-label {
+            font-size: 13px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Growth bars */
+        .growth-list {
+            margin-top: 24px;
+        }
+        .growth-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .growth-year {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            color: var(--text-secondary);
+            width: 80px;
+        }
+        .growth-bar {
+            flex: 1;
+            height: 30px;
+            background: var(--bg-dark);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .growth-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            padding-left: 12px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: var(--bg-dark);
+            font-weight: 600;
+            width: 0%;
+            transition: width 1.5s ease;
+        }
+        .growth-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            color: var(--primary);
+            width: 60px;
+            text-align: right;
+        }
+
+        /* Comparison table */
+        .cmp-table {
+            background: var(--bg-elevated);
+            border-radius: 30px;
+            border: 1px solid var(--border-light);
+            overflow: hidden;
+            margin: 40px 0;
+        }
+        .cmp-row {
+            display: grid;
+            grid-template-columns: 160px 1fr 1fr;
+            border-bottom: 1px solid var(--border-light);
+        }
+        .cmp-row:last-child {
+            border-bottom: none;
+        }
+        .cmp-cell {
+            padding: 18px 20px;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+        .cmp-cell:first-child {
+            font-weight: 600;
+            color: var(--primary);
+            background: rgba(0,210,100,0.05);
+        }
+
+        /* Quote block */
+        .quote-block {
+            background: linear-gradient(145deg, rgba(0,210,100,0.08), rgba(0,163,255,0.05));
+            border-left: 6px solid var(--primary);
+            border-radius: 0 30px 30px 0;
+            padding: 50px 60px;
+            margin: 80px 0;
+            font-size: 22px;
+            font-weight: 500;
+            line-height: 1.5;
+            color: var(--text-primary);
+        }
+        .quote-author {
+            margin-top: 20px;
+            font-size: 14px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Sources table */
+        .sources-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+        .sources-table th {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-light);
+        }
+        .sources-table td {
+            padding: 14px 16px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            color: var(--text-secondary);
+        }
+        .sources-table td:first-child {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--primary);
+        }
+
+        /* Footer */
+        .footer {
+            padding: 60px 0;
+            border-top: 1px solid var(--border-light);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 40px;
+            margin-top: 60px;
+        }
+        .footer-left {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+        .footer-left strong {
+            color: var(--primary);
+        }
+        .footer-right {
+            display: flex;
+            gap: 24px;
+        }
+        .footer-right a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 13px;
+            transition: color 0.2s;
+        }
+        .footer-right a:hover {
+            color: var(--primary);
+        }
+
+        @media (max-width: 900px) {
+            .hero { grid-template-columns: 1fr; }
+            .grid-2, .grid-3, .investor-grid { grid-template-columns: 1fr; }
+            .cmp-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="grid-overlay"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <div class="container">
+        <!-- Navbar -->
+        <nav class="navbar">
+            <div class="logo">
+                <div class="logo-icon">C</div>
+                <div class="logo-text">Chat<span>GPT</span> · Case Study</div>
+            </div>
+            <div class="nav-links">
+                <a href="#snapshot">Snapshot</a>
+                <a href="#growth">Growth</a>
+                <a href="#investors">Investors</a>
+                <a href="#platform">Platform</a>
+                <a href="#outlook">Outlook</a>
+                <a href="#sources">Sources</a>
+            </div>
+        </nav>
+
+        <!-- Hero -->
+        <section class="hero" id="snapshot">
+            <div class="hero-left">
+                <div class="badge">CASE STUDY 03 · AI STRATEGY SERIES</div>
+                <h1>
+                    ChatGPT<span>the pioneer platform</span>
+                </h1>
+                <p>How OpenAI achieved the fastest consumer technology adoption in history, reached 800 million weekly active users by February 2026, and became the defining AI platform of the Western open-internet era.</p>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <div class="num">800M</div>
+                        <div class="label">Weekly Active Users (Feb '26)</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="num">$12.7B</div>
+                        <div class="label">2025 Revenue (projected)</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="num">$500B</div>
+                        <div class="label">Valuation (Oct '25 secondary)</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-right">
+                <!-- Abstract graphic representing AI/network -->
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400' viewBox='0 0 600 400'%3E%3Crect width='600' height='400' fill='%23121e2a'/%3E%3Ccircle cx='200' cy='150' r='40' fill='%2300d264' opacity='0.2'/%3E%3Ccircle cx='300' cy='200' r='60' fill='%2300a3ff' opacity='0.15'/%3E%3Ccircle cx='400' cy='150' r='50' fill='%23ffb86b' opacity='0.15'/%3E%3Cpath d='M200 150 L280 190 M300 200 L380 170 M400 150 L320 180' stroke='%2300d264' stroke-width='2' opacity='0.4'/%3E%3Ctext x='150' y='300' font-family='Arial' font-size='18' fill='%23ffffff' opacity='0.7'%3E800M WAU%3C/text%3E%3C/svg%3E" alt="AI network graphic">
+            </div>
+        </section>
+
+        <!-- Stats Row (verified figures only) -->
+        <div class="stats-row">
+            <div class="stat-item">
+                <div class="stat-number">5.5B</div>
+                <div class="stat-label">Monthly Visits (Jan '26 est.)</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">$40B</div>
+                <div class="stat-label">SoftBank commitment (Mar '25)</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">$10B</div>
+                <div class="stat-label">ARR (Jun '25)</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">~81%</div>
+                <div class="stat-label">Chatbot market share*</div>
+            </div>
+        </div>
+
+        <!-- Section: Adoption Growth -->
+        <section id="growth">
+            <div class="section-header">
+                <div class="section-tag">01 · GROWTH</div>
+                <h2>Adoption trajectory:<br><em>a category creation event</em></h2>
+            </div>
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-icon">🚀</div>
+                    <h3>Launch Velocity — Confirmed Milestones</h3>
+                    <div class="growth-list">
+                        <div class="growth-item">
+                            <span class="growth-year">5 days</span>
+                            <span class="growth-bar"><div class="growth-fill" style="width: 12%">1M</div></span>
+                            <span class="growth-value">1M users</span>
+                        </div>
+                        <div class="growth-item">
+                            <span class="growth-year">2 months</span>
+                            <span class="growth-bar"><div class="growth-fill" style="width: 25%">100M</div></span>
+                            <span class="growth-value">100M monthly</span>
+                        </div>
+                        <div class="growth-item">
+                            <span class="growth-year">Feb '25</span>
+                            <span class="growth-bar"><div class="growth-fill" style="width: 50%">400M</div></span>
+                            <span class="growth-value">400M WAU</span>
+                        </div>
+                        <div class="growth-item">
+                            <span class="growth-year">Feb '26</span>
+                            <span class="growth-bar"><div class="growth-fill" style="width: 100%">800M</div></span>
+                            <span class="growth-value">800M WAU</span>
+                        </div>
+                    </div>
+                    <p style="font-size: 12px; color: var(--text-muted); margin-top: 20px;">FASTEST CONSUMER TECHNOLOGY ADOPTION IN HISTORY</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">📊</div>
+                    <h3>Weekly Active Users — Growth Curve</h3>
+                    <div style="height: 200px; display: flex; align-items: flex-end; gap: 10px; margin: 20px 0;">
+                        <div style="flex: 1; height: 40px; background: linear-gradient(to top, var(--primary), var(--secondary)); border-radius: 6px 6px 0 0;"></div>
+                        <div style="flex: 1; height: 70px; background: linear-gradient(to top, var(--primary), var(--secondary));"></div>
+                        <div style="flex: 1; height: 120px; background: linear-gradient(to top, var(--primary), var(--secondary));"></div>
+                        <div style="flex: 1; height: 160px; background: linear-gradient(to top, var(--primary), var(--secondary));"></div>
+                        <div style="flex: 1; height: 200px; background: linear-gradient(to top, var(--primary), var(--secondary));"></div>
+                    </div>
+                    <p style="font-size: 13px; color: var(--text-secondary);">1B user target on track for calendar year 2026 (company statement).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Investors (new) -->
+        <section id="investors">
+            <div class="section-header">
+                <div class="section-tag">02 · CAPITAL</div>
+                <h2>Investment &<br><em>capital formation</em></h2>
+            </div>
+            <div class="investor-grid">
+                <div class="investor-card">
+                    <div class="investor-name">
+                        <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M11.5 2L6 10h5l-3 10 8-12h-5l5-8h-6.5z"/></svg>
+                        Microsoft
+                    </div>
+                    <div class="investor-amount">$13B+</div>
+                    <div class="investor-detail">Cumulative investment (reported) · Azure compute · M365 Copilot</div>
+                </div>
+                <div class="investor-card">
+                    <div class="investor-name">
+                        <svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="10" fill="currentColor"/></svg>
+                        SoftBank
+                    </div>
+                    <div class="investor-amount">$40B</div>
+                    <div class="investor-detail">March 2025 commitment · $300B valuation at time</div>
+                </div>
+                <div class="investor-card">
+                    <div class="investor-name">
+                        <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M12 2L2 7v10l10 5 10-5V7l-10-5z"/></svg>
+                        Stargate JV
+                    </div>
+                    <div class="investor-amount">$500B</div>
+                    <div class="investor-detail">Announced with Oracle & SoftBank · 4-year infrastructure plan</div>
+                </div>
+            </div>
+            <div class="card" style="margin-top: 20px;">
+                <h3>Revenue Trajectory (reported projections)</h3>
+                <div style="display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; margin-top: 20px;">
+                    <div>
+                        <div class="value">$3.7B</div>
+                        <div style="font-size: 12px; color: var(--text-muted);">2024 (actual)</div>
+                    </div>
+                    <div>
+                        <div class="value">$12.7B</div>
+                        <div style="font-size: 12px; color: var(--text-muted);">2025 (projected)</div>
+                    </div>
+                    <div>
+                        <div class="value">$29.4B</div>
+                        <div style="font-size: 12px; color: var(--text-muted);">2026 (internal projection)</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Platform -->
+        <section id="platform">
+            <div class="section-header">
+                <div class="section-tag">03 · PLATFORM</div>
+                <h2>Ecosystem integration &<br><em>distribution channels</em></h2>
+            </div>
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-icon">⚙️</div>
+                    <h3>Distribution Channels</h3>
+                    <ul style="list-style: none; color: var(--text-secondary);">
+                        <li style="margin-bottom: 12px;">💬 Consumer App (Free / Plus / Pro)</li>
+                        <li style="margin-bottom: 12px;">⚙️ Developer API — millions of developers globally</li>
+                        <li style="margin-bottom: 12px;">☁️ Azure OpenAI — Enterprise, M365 Copilot</li>
+                        <li style="margin-bottom: 12px;">🏢 ChatGPT Enterprise — Custom deployment</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🏛️</div>
+                    <h3>Open Markets — Structural Fit</h3>
+                    <p>Open internet architecture aligns with GDPR and US frameworks. Widespread enterprise adoption (92% Fortune 500 penetration widely cited by analysts).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quote -->
+        <div class="quote-block">
+            “The platform that succeeds is the one whose design and institutional positioning align with the environment in which it operates. ChatGPT's global dominance across open-internet markets illustrates this principle.”
+            <div class="quote-author">— AI PLATFORM STRATEGY SERIES, FEBRUARY 2026</div>
+        </div>
+
+        <!-- Outlook & Risks -->
+        <section id="outlook">
+            <div class="section-header">
+                <div class="section-tag">04 · OUTLOOK</div>
+                <h2>Strategic horizons<br><em>2026 — 2030</em></h2>
+            </div>
+            <div class="grid-3">
+                <div class="card">
+                    <div class="card-icon">🎯</div>
+                    <h3>1B Users</h3>
+                    <p>From 800M WAU in Feb 2026, reaching 1B requires ~8–10% monthly growth. Sam Altman has publicly confirmed this trajectory.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">💰</div>
+                    <h3>Revenue</h3>
+                    <p>Internal projections: ~$29.4B in 2026, scaling toward ~$125B by 2029 (Bloomberg). Advertising/monetization options under exploration.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">⚡</div>
+                    <h3>Compute</h3>
+                    <p>$500B Stargate JV announced to build AI infrastructure over 4 years. First US data centres under construction.</p>
+                </div>
+            </div>
+            <div class="card" style="margin-top: 30px;">
+                <h3 style="color: var(--accent);">Principal Risk Factors</h3>
+                <div class="grid-2">
+                    <div>
+                        <p><strong>Compute Burn Rate:</strong> Massive infrastructure capex; not profitable until 2029 at earliest (analyst consensus).</p>
+                        <p><strong>Competitive Pressure:</strong> Market share varies by metric; reported ~81% in some measures, web traffic share ~64.5% (SimilarWeb).</p>
+                    </div>
+                    <div>
+                        <p><strong>EU Regulation:</strong> AI Act, GDPR compliance ongoing.</p>
+                        <p><strong>Advertising Model:</strong> Potential privacy scrutiny in GDPR jurisdictions.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Comparison Table (China references removed) -->
+        <div class="section-header">
+            <div class="section-tag">05 · COMPARATIVE</div>
+            <h2>Platform comparison</h2>
+        </div>
+        <div class="cmp-table">
+            <div class="cmp-row">
+                <div class="cmp-cell"></div>
+                <div class="cmp-cell" style="color: var(--primary);">ChatGPT / OpenAI</div>
+                <div class="cmp-cell">Claude / Anthropic</div>
+            </div>
+            <div class="cmp-row">
+                <div class="cmp-cell">Platform Type</div>
+                <div class="cmp-cell">General-purpose consumer AI + API</div>
+                <div class="cmp-cell">Research & enterprise AI</div>
+            </div>
+            <div class="cmp-row">
+                <div class="cmp-cell">Weekly Users</div>
+                <div class="cmp-cell">800M WAU — Feb 2026</div>
+                <div class="cmp-cell">Enterprise / professional</div>
+            </div>
+            <div class="cmp-row">
+                <div class="cmp-cell">2025 Revenue</div>
+                <div class="cmp-cell">~$12.7B projected</div>
+                <div class="cmp-cell">Enterprise licensing</div>
+            </div>
+            <div class="cmp-row">
+                <div class="cmp-cell">Valuation</div>
+                <div class="cmp-cell">$500B (Oct '25 secondary)</div>
+                <div class="cmp-cell">~$60B (reported)</div>
+            </div>
+        </div>
+
+        <!-- Sources -->
+        <section id="sources">
+            <div class="section-header">
+                <div class="section-tag">06 · SOURCES</div>
+                <h2>Data references</h2>
+            </div>
+            <table class="sources-table">
+                <thead><tr><th>#</th><th>Source</th><th>Date</th></tr></thead>
+                <tbody>
+                    <tr><td>1</td><td>Sam Altman — 800M WAU (OpenAI DevDay / company statement)</td><td>Feb 2026</td></tr>
+                    <tr><td>2</td><td>Semrush/SimilarWeb — 5.5B monthly visits estimate</td><td>Jan 2026</td></tr>
+                    <tr><td>3</td><td>Bloomberg — OpenAI projected $12.7B revenue 2025</td><td>Mar 2025</td></tr>
+                    <tr><td>4</td><td>CNBC — Secondary stock sale at $500B valuation</td><td>Oct 2025</td></tr>
+                    <tr><td>5</td><td>Reuters/CNBC — $40B SoftBank commitment</td><td>Apr 2025</td></tr>
+                    <tr><td>6</td><td>OpenAI/Reuters — $10B ARR confirmed</td><td>Jun 2025</td></tr>
+                    <tr><td>7</td><td>Reuters — Stargate JV announcement</td><td>Jan 2025</td></tr>
+                    <tr><td>8</td><td>SimilarWeb — chatbot market share data</td><td>Jan 2026</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-left">
+                <strong>ChatGPT</strong> · The Pioneer Platform · 2026 Deep Dive · AI Strategy Series · Case 03
+            </div>
+            <div class="footer-right">
+                <a href="#">Reuters</a>
+                <a href="#">Bloomberg</a>
+                <a href="#">CNBC</a>
+                <a href="#">OpenAI</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Simple animation script for counters (optional) -->
+    <script>
+        // Intersection Observer for fade-in
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.style.opacity = 1;
+                    e.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.card, .investor-card, .stats-row').forEach(el => {
+            el.style.opacity = 0;
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
